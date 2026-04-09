@@ -1,0 +1,369 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Inter, sans-serif;
+  line-height: 1.5;
+  background: #fff8fb;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+input,
+textarea,
+button {
+  font-family: inherit;
+}
+
+.header {
+  background: #f9f5f7;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  height: 120px;
+  padding-left: 150px;
+  padding-right: 150px;
+  justify-content: space-between;
+}
+
+.headerLogo {
+}
+
+.headerLogoA {
+}
+
+.navList {
+  display: flex;
+  gap: 30px;
+}
+
+.navListItem {
+  color: #4a4a4a;
+  font-family: Inter;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.active {
+  color: #c86b8e;
+  font-family: Inter;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.navList2 {
+  display: flex;
+  gap: 25px;
+}
+
+.chooseLanguage {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: #4a4a4a;
+  font-family: Inter;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.nav2 {
+  display: flex;
+  gap: 15px;
+}
+
+.storeFront {
+  padding: 30px;
+}
+
+.storeFrontMainText {
+  text-align: center;
+  color: #4a4a4a;
+  font-family: Inter;
+  font-size: 32px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  margin-bottom: 30px;
+}
+
+.storeFrontList {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+}
+
+.storeFrontListName {
+  color: #4a4a4a;
+  font-family: Inter;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.storeFrontListPrice {
+  color: #000;
+  font-family: Inter;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.storeFrontListButton {
+  border-radius: 2px;
+  background: #c86b8e;
+  color: #fff8fb;
+  font-family: Inter;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  padding-left: 50px;
+  padding-right: 50px;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  align-items: center;
+  display: flex;
+  gap: 7px;
+  margin-top: 20px;
+}
+
+
+
+
+
+
+
+
+
+
+
+.selectionByPrice {
+  padding: 30px;
+  background: rgba(249, 245, 247, 0.2);
+  box-shadow:
+    0 4px 4px 0 rgba(0, 0, 0, 0.25),
+    0 4px 4px 0 rgba(0, 0, 0, 0.25) inset;
+  text-align: center;
+}
+
+.selectionByPriceTitle {
+  color: #4a4a4a;
+  font-family: 'Inter', sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 30px;
+}
+
+/* 1. Головний контейнер з фіксованою шириною */
+.selectionByPriceContainer {
+  display: inline-block;
+  width: 700px; /* Можеш підібрати під свій макет */
+}
+
+/* 2. Верхній ряд */
+.selectionByPriceForm {
+  display: flex;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.selectionByPriceInput {
+  flex-grow: 1; /* Розтягує це поле на весь вільний простір */
+  background: #ffffff;
+  border: 2px solid #c86b8e;
+  border-right: none;
+  border-top-left-radius: 2px;
+  border-bottom-left-radius: 2px;
+  
+  color: #c86b8e;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 15px 22px;
+  text-align: left;
+}
+
+.selectionByPriceEnter {
+  background: #ffffff;
+  border: 2px solid #c86b8e;
+  border-top-right-radius: 2px;
+  border-bottom-right-radius: 2px;
+  color: #c86b8e;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 15px 30px;
+}
+
+/* 3. Нижній ряд (Рожеві кнопки) */
+.selectionByPriceButtons {
+  display: flex;
+  justify-content: space-between; /* Розставляє кнопки по краях */
+  gap: 15px; /* Відступ між ними */
+  width: 100%;
+}
+
+.selectionByPriceButton {
+  flex: 1; /* Кожна кнопка бере однакову частину ширини (розтягуються) */
+  background: #C86B8E;
+  color: #ffffff;
+  border: none;
+  border-radius: 2px;
+  padding: 15px 0;
+  
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+
+
+
+
+
+
+
+/* Обнулення відступів, щоб сітка прилипала до країв екрана */
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* Щоб не було горизонтальної прокрутки */
+}
+
+.categories {
+  width: 100%;
+}
+
+.categoriesGrid {
+  display: grid;
+  width: 100%;
+  /* Робимо 12 колонок на всю ширину */
+  grid-template-columns: repeat(12, 1fr); 
+  /* Автоматична висота рядів (можеш змінити на 350px або 400px) */
+  grid-auto-rows: minmax(300px, auto); 
+  gap: 2px; /* Якщо хочеш, щоб картинки були впритул. Якщо треба зазор — постав 5px або 10px */
+}
+
+.categoryItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  transition: transform 0.3s ease;
+
+height: 425px;
+}
+
+/* Затемнення */
+.categoryItem::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+background: rgba(0, 0, 0, 0.50);  
+z-index: 1;
+}
+
+.categoryItem h3 {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0 20px;
+  color: #FFF8FB;
+font-family: Inter;
+font-size: 32px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+}
+
+/* РОЗСТАНОВКА (Grid Spans) */
+
+/* Ряд 1: 5 колонок + 7 колонок = 12 */
+.rose { grid-column: span 5; }
+.offer { grid-column: span 7; }
+
+/* Ряд 2: 7 колонок + 5 колонок = 12 (зміщення стику) */
+.peonies { grid-column: span 7; }
+.mixed { grid-column: span 5; }
+
+/* Ряд 3: 4 колонки + 8 колонок = 12 */
+.tulips { grid-column: span 4; }
+.hydrangeas { grid-column: span 8; }
+
+/* Ряд 4: 9 колонок + 3 колонки = 12 */
+.non-rose { grid-column: span 9; }
+.addition { grid-column: span 3; }
+
+/* Фонові зображення (приклад) */
+.rose { background-image: url('./img/category1.png'); }
+.offer { background-image: url('./img/category2.png'); }
+.peonies { background-image: url('./img/category3.png'); }
+.mixed { background-image: url('./img/category4.png'); }
+.tulips { background-image: url('./img/category5.png'); }
+.hydrangeas { background-image: url('./img/category6.png'); }
+.non-rose { background-image: url('./img/category7.png'); }
+.addition { background-image: url('./img/category8.png'); }
+
+
+
+.instFeed {
+    padding: 30px;
+}
+
+.instFeedTex {
+    color: #4A4A4A;
+font-family: Inter;
+font-size: 32px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+text-align: center;
+}
