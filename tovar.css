@@ -1,0 +1,200 @@
+.tovar {
+    padding: 50px 150px;
+    gap: 80px;
+    display: flex;
+    justify-content: center;
+}
+
+.tovarIMG {
+    max-width: 513px;
+    max-height: 619px;
+    width: 100%;
+}
+
+.tovarZmist { 
+max-height: 619px;
+align-self: center;
+}
+
+.tovarTex {
+    color: #4A4A4A;
+font-family: Inter, sans-serif;
+font-size: 31px;
+font-style: normal;
+font-weight: 500;
+line-height: normal;
+}
+
+.tovarP {
+    color: #4A4A4A;
+font-family: Inter, sans-serif;
+font-size: 18px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+margin-top: 20px;
+}
+
+.dodatok {
+    margin-top: 30px;
+      display: grid;
+  width: 100%;
+  grid-template-columns: repeat(5, auto);
+  gap: 40px 25px;
+}
+
+.dodatokItem {
+    text-align: center;
+}
+
+.dodatokIMG {}
+
+.dodatokP {
+    margin-top: 10px;
+}
+
+.addToLike {
+    margin-top: 50px;
+    border: 2px solid #C86B8E;
+    padding: 12px 10px;
+}
+
+.price {
+    margin-top: 20px;
+    color: #000;
+font-family: Inter, sans-serif;
+font-size: 18px;
+font-style: normal;
+font-weight: 700;
+line-height: normal;
+margin-bottom: 50px;
+}
+
+.addToCart {
+    border-radius: 2px;
+background: #C86B8E;
+display: flex;
+padding: 15px 191px;
+align-items: center;
+color: #FFF8FB;
+font-family: Inter, sans-serif;
+font-size: 16px;
+font-style: normal;
+font-weight: 700;
+line-height: normal;
+gap: 10px;
+}
+
+
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5);
+  animation: fadeInUp 0.3s ease-out;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  background-color: #f9f5f7;
+  margin: 10% auto;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(200, 107, 142, 0.2);
+}
+
+.close {
+  color: #c86b8e;
+  float: right;
+  font-size: 35px;
+  font-weight: bold;
+  cursor: pointer;
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.close:hover,
+.close:focus {
+  color: #a85172;
+  transform: scale(1.1);
+  text-shadow: 0 0 5px rgba(200, 107, 142, 0.5);
+}
+
+.modal-phones,
+.modal-map {
+  margin: 25px 0;
+  align-items: center;
+}
+
+.modal-phones h3,
+.modal-map h3 {
+  color: #4a4a4a;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.modal-phones p {
+  color: #c86b8e;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  margin: 10px 0;
+  background: rgba(200, 107, 142, 0.1);
+  padding: 12px;
+  border-radius: 8px;
+  border-left: 4px solid #c86b8e;
+}
+
+.modal-map iframe {
+  width: 100%;
+  height: 300px;
+  border-radius: 8px;
+  border: 2px solid rgba(200, 107, 142, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal-content {
+    margin: 5% auto;
+    padding: 20px;
+    width: 95%;
+  }
+
+  .modal-phones h3,
+  .modal-map h3 {
+    font-size: 20px;
+  }
+
+  .modal-phones p {
+    font-size: 18px;
+  }
+
+  .modal-map iframe {
+    height: 250px;
+  }
+}
+
+/* Open animation */
+.modal.show {
+  display: block;
+}
