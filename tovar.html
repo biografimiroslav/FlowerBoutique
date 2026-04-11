@@ -8,18 +8,26 @@
     <link rel="stylesheet" href="./tovar.css">
   </head>
   <body>
-    <header class="header">
+     <header class="header">
+      <img
+        class="phoneitems"
+        id="burgerMenuBtn"
+        src="./img/burger.svg"
+        alt=""
+      />
+      <img class="phoneitems" src="./img/logoForPhoneHeader.svg" alt="" />
+
       <a class="headerLogoA" href="./index.html">
         <img class="headerLogo" src="./img/logo.svg" alt="Logo" />
       </a>
       <nav class="navList">
-        <a class="navListItem" href="./index.html"
-          >Головна</a
-        >
+        <a class="navListItem active" href="./index.html">Головна</a>
         <a class="navListItem" href="./catalog.html">Каталог</a>
         <a class="navListItem" href="#Poslugi">Послуги</a>
         <a class="navListItem" href="#About">Про нас</a>
-        <a class="navListItem open-contacts-modal" id="contacts-link" href="">Контакти</a>
+        <a class="navListItem open-contacts-modal" id="contacts-link" href=""
+          >Контакти</a
+        >
       </nav>
       <nav class="navList2">
         <ul class="chooseLanguage">
@@ -27,18 +35,19 @@
           <li><img src="./img/lineForLanguage.svg" alt="|" /></li>
           <li><a href="">ENG</a></li>
         </ul>
+
         <ul class="nav2">
           <a href="">
-            <img src="./img/search.svg" alt="Search" />
+            <img class="iconPhone" src="./img/search.svg" alt="Search" />
           </a>
           <a href="">
-            <img src="./img/login.svg" alt="Login" />
+            <img class="iconPhone" src="./img/login.svg" alt="Login" />
           </a>
           <a href="">
-            <img src="./img/like.svg" alt="Like" />
+            <img class="iconPhone" src="./img/like.svg" alt="Like" />
           </a>
           <a href="">
-            <img src="./img/basket.svg" alt="Basket" />
+            <img class="iconPhone" src="./img/basket.svg" alt="Basket" />
           </a>
         </ul>
       </nav>
@@ -544,6 +553,43 @@ box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25) inset, 0 4px 4px 0 rgba(0, 0, 0, 0.2
     
   </div>
 </div>
+
+
+
+    <div id="mobileMenu" class="mobile-menu-overlay">
+      <div class="mobile-menu-content">
+        <div class="mobile-menu-header">
+          <img
+            class="mobile-menu-logo"
+            src="./img/logoForPhoneHeader.svg"
+            alt="Logo"
+          />
+          <img
+            id="closeMenuBtn"
+            class="mobile-menu-close"
+            src="./img/хрестик.svg"
+            alt="Close"
+          />
+        </div>
+
+        <nav class="mobile-menu-nav">
+          <a href="./index.html" class="active">Головна</a>
+          <a href="./catalog.html">Каталог</a>
+          <a href="#Poslugi">Послуги</a>
+          <a href="#About">Про нас</a>
+          <a class="open-contacts-modal" href="#Contacts">Контакти</a>
+        </nav>
+
+        <div class="mobile-menu-footer">
+          <p class="mobile-menu-title">КОНТАКТИ</p>
+          <a href="tel:+380667323331">+38 (066) 732 3331</a>
+          <a href="tel:+380987323331">+38 (098) 732 3331</a>
+          <p>м.Ужгород, пл. Дружби народів</p>
+          <p>м.Ужгород, пл. Корятовича, 33</p>
+        </div>
+      </div>
+    </div>
+
 
 
   </body>

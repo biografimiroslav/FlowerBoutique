@@ -219,3 +219,470 @@ gap: 10px;
         display: flex; /* Важливо: повертаємо flex, а не block */
     }
 }
+
+
+
+
+/* --- Хедер --- */
+.header {
+  background: #f9f5f7;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  height: 120px;
+  padding-left: 150px;
+  padding-right: 150px;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: box-shadow 0.3s ease;
+}
+
+.header:hover {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.headerLogoA {
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+  display: block;
+}
+
+.headerLogoA:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+.navList {
+  display: flex;
+  gap: 30px;
+}
+
+.navListItem {
+  position: relative;
+  color: #4a4a4a;
+  font-family: Inter, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.navListItem:hover {
+  color: #c86b8e;
+}
+
+.navListItem::after {
+  content: "";
+  position: absolute;
+  top: 50px;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background-color: #c86b8e;
+  border-radius: 2px;
+  transform: translateX(-50%);
+  transition: width 0.3s ease-in-out;
+}
+
+.navListItem:hover::after,
+.navListItem.active::after {
+  width: 100%;
+}
+
+.active {
+  color: #c86b8e;
+  font-weight: 600;
+}
+
+.navList2 {
+  display: flex;
+  gap: 25px;
+}
+
+.chooseLanguage {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: #4a4a4a;
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.chooseLanguage a {
+  transition:
+    color 0.3s ease,
+    transform 0.2s ease;
+  display: inline-block;
+}
+
+.chooseLanguage a:hover {
+  color: #c86b8e;
+  transform: scale(1.1);
+}
+
+.chooseLanguage a.active {
+  color: #c86b8e;
+}
+
+.chooseLanguage li {
+  font-family: Inter, sans-serif;
+}
+
+.nav2 {
+  display: flex;
+  gap: 15px;
+}
+
+.nav2 a {
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    filter 0.3s ease;
+  display: inline-block;
+}
+
+.nav2 a:hover {
+  opacity: 0.8;
+  transform: translateY(-3px) scale(1.1);
+  filter: drop-shadow(0 4px 4px rgba(200, 107, 142, 0.3));
+}
+
+
+/* =========================================
+   АДАПТИВНІСТЬ ДЛЯ ХЕДЕРА ТА МЕНЮ
+   ========================================= */
+
+@media screen and (max-width: 1024px) {
+  .header {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .header {
+    padding: 10px 15px;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .phoneitems {
+    display: block; 
+  }
+
+  .headerLogoA,
+  .navList {
+    display: none;
+  }
+
+  .navList2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: flex-end;
+  }
+
+  .chooseLanguage {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .chooseLanguage img {
+    height: 12px;
+  }
+
+  .nav2 {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .iconPhone {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* --- СТИЛІ МОБІЛЬНОГО МЕНЮ --- */
+  .mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s ease;
+    backdrop-filter: blur(3px);
+  }
+
+  .mobile-menu-overlay.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mobile-menu-content {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 80%;
+    max-width: 320px;
+    height: 100%;
+    background-color: #fff8fb;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+    transition: left 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex;
+    flex-direction: column;
+    padding: 25px 20px;
+    overflow-y: auto;
+  }
+
+  .mobile-menu-overlay.open .mobile-menu-content {
+    left: 0;
+  }
+
+  .mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+
+  .mobile-menu-logo {
+    height: 24px;
+  }
+
+  .mobile-menu-close {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .mobile-menu-close:active {
+    transform: scale(0.9);
+  }
+
+  .mobile-menu-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-bottom: auto;
+  }
+
+  .mobile-menu-nav a {
+    color: #4a4a4a;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .mobile-menu-nav a:active,
+  .mobile-menu-nav a.active {
+    color: #c86b8e;
+  }
+
+  .mobile-menu-footer {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px solid rgba(200, 107, 142, 0.2);
+    padding-top: 20px;
+  }
+
+  .mobile-menu-title {
+    color: #c86b8e;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  .mobile-menu-footer a,
+  .mobile-menu-footer p {
+    color: #4a4a4a;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+}
+
+@media screen and (max-width: 357px) {
+  .chooseLanguage {
+    display: ; /* Залишено як в оригінальному коді */
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .phoneitems {
+    display: none !important;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .mobile-menu-overlay {
+    display: none;
+  }
+}
+
+
+/* --- Футер (Базові стилі) --- */
+.footer {
+  background: #f9f5f7;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25) inset;
+  display: flex;
+  justify-content: center;
+  padding: 30px 150px;
+}
+
+.footerLogoA {
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.footerLogoA:hover {
+  transform: scale(1.05);
+  opacity: 0.8;
+}
+
+.footerLogo {
+  align-items: center;
+  margin-top: 10px;
+}
+
+.footerNav {
+  display: flex;
+  gap: 100px;
+  margin-left: 150px;
+}
+
+.footerMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.footerMenuBigText {
+  color: #4a4a4a;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.footerMenuSmallText {
+  color: #4a4a4a;
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    color 0.3s ease,
+    padding-left 0.3s ease;
+  display: inline-block;
+}
+
+.footerMenuSmallText:hover {
+  color: #c86b8e;
+  padding-left: 8px; /* Ефект зсуву вправо при наведенні */
+}
+
+.paySystemsImg {
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+.paySystemsImg:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+
+/* =========================================
+   АДАПТИВНІСТЬ ДЛЯ ФУТЕРА
+   ========================================= */
+
+/* --- Планшети (до 1024px) --- */
+@media screen and (max-width: 1024px) {
+  .footer {
+    padding: 40px 50px;
+    gap: 40px;
+    flex-wrap: wrap; /* Дозволяє елементам футера переноситися */
+  }
+
+  .footerNav {
+    margin-left: 0;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* --- Мобільні телефони (до 768px) --- */
+@media screen and (max-width: 768px) {
+  .footer {
+    padding: 30px 15px;
+    flex-direction: column;
+    align-items: flex-start; /* Вирівнювання по лівому краю для зручного читання */
+    text-align: left;
+    gap: 30px;
+  }
+
+  .footerLogoA {
+    align-self: center; /* Логотип по центру */
+  }
+
+  .footerNav {
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .paySystemsImg {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .footerMenu {
+    gap: 8px;
+  }
+
+  /* --- СТИЛІ ФУТЕРА В СЕРЕДИНІ БУРГЕР-МЕНЮ --- */
+  .mobile-menu-footer {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px solid rgba(200, 107, 142, 0.2);
+    padding-top: 20px;
+  }
+
+  .mobile-menu-title {
+    color: #c86b8e;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  .mobile-menu-footer a,
+  .mobile-menu-footer p {
+    color: #4a4a4a;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+}
