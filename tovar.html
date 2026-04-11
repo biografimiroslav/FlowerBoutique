@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./tovar.css">
+  </head>
+  <body>
+    <header class="header">
+      <a class="headerLogoA" href="./index.html">
+        <img class="headerLogo" src="./img/logo.svg" alt="Logo" />
+      </a>
+      <nav class="navList">
+        <a class="navListItem" href="./index.html"
+          >Головна</a
+        >
+        <a class="navListItem" href="./catalog.html">Каталог</a>
+        <a class="navListItem" href="#Poslugi">Послуги</a>
+        <a class="navListItem" href="#About">Про нас</a>
+        <a class="navListItem open-contacts-modal" id="contacts-link" href="">Контакти</a>
+      </nav>
+      <nav class="navList2">
+        <ul class="chooseLanguage">
+          <li><a class="active" href="">UA</a></li>
+          <li><img src="./img/lineForLanguage.svg" alt="|" /></li>
+          <li><a href="">ENG</a></li>
+        </ul>
+        <ul class="nav2">
+          <a href="">
+            <img src="./img/search.svg" alt="Search" />
+          </a>
+          <a href="">
+            <img src="./img/login.svg" alt="Login" />
+          </a>
+          <a href="">
+            <img src="./img/like.svg" alt="Like" />
+          </a>
+          <a href="">
+            <img src="./img/basket.svg" alt="Basket" />
+          </a>
+        </ul>
+      </nav>
+    </header>
+
+        <section class="tovarPhone">
+      <img style="margin-left: auto; margin-right: auto; margin-top: 20px;" width="353px" src="./img/catalogIMG.png" alt="" />
+      <ul style=" margin-top: 20px; display: flex; justify-content: center; gap: 73px;">
+        <li><h2 style="            color: #4A4A4A;
+font-family: Inter;
+font-size: 26px;
+font-style: normal;
+font-weight: 500;
+line-height: normal;
+
+">Півонія Pink Charm</h2></li>
+        <li>
+          <button style="
+          padding: 10px;
+            border: 2px solid #C86B8E;
+
+            ">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="25"
+              height="21"
+              viewBox="0 0 25 21"
+              fill="none"
+            >
+              <mask
+                id="mask0_45_2362"
+                style="mask-type: luminance"
+                maskUnits="userSpaceOnUse"
+                x="0"
+                y="0"
+                width="25"
+                height="21"
+              >
+                <path d="M25 0H0V21H25V0Z" fill="white" />
+              </mask>
+              <g mask="url(#mask0_45_2362)">
+                <path
+                  d="M12.4956 21C12.2704 21 12.0548 20.9183 11.8583 20.7594C11.2882 20.292 10.7181 19.82 10.1479 19.3525C8.3417 17.8593 6.46837 16.3208 4.64776 14.7867C3.38291 13.7202 2.3624 12.6218 1.53354 11.4281C0.0866224 9.34948 -0.339786 7.18911 0.268685 5.00606C0.925066 2.646 2.38635 1.08472 4.6238 0.367626C5.37601 0.122542 6.11862 0 6.8325 0C8.28421 0 9.6353 0.503783 10.8523 1.49319C11.4799 2.00605 12.0165 2.62784 12.5004 3.39032C12.5627 3.31317 12.6202 3.23147 12.6776 3.15432C12.9603 2.78669 13.2526 2.40091 13.5735 2.05144C14.5893 0.957641 15.8206 0.299547 17.2244 0.0953102C17.6077 0.0408473 17.9862 0.0136158 18.3503 0.0136158C19.8116 0.0136158 21.1292 0.453858 22.2695 1.32072C24.1811 2.77307 25.0962 4.79728 24.9908 7.33435C24.9333 8.70046 24.4446 10.0303 23.4959 11.401C22.327 13.0848 20.8081 14.4554 19.4715 15.5674C17.991 16.8064 16.4674 18.0454 14.9966 19.2436C14.3977 19.7292 13.8035 20.2194 13.2047 20.7051C12.9843 20.9047 12.7399 21 12.4956 21ZM6.70794 1.82451C5.36643 1.82451 4.07282 2.40999 3.24396 3.39032C1.72997 5.17852 1.5 7.21181 2.55404 9.44025C3.1194 10.6384 4.02492 11.6142 4.83461 12.4084C6.46358 14.006 8.27942 15.4675 10.0377 16.8835C10.8523 17.5371 11.6907 18.2133 12.5052 18.8987C13.1136 18.3948 13.7317 17.8911 14.3306 17.3963C15.8494 16.1483 17.4256 14.8593 18.9492 13.5704C20.3818 12.3585 21.3975 11.2376 22.1449 10.0348C23.0265 8.61877 23.2996 7.15734 22.9498 5.69138C22.5185 3.86233 21.4598 2.65054 19.8021 2.08774C19.2702 1.9062 18.748 1.81544 18.2449 1.81544C17.3729 1.81544 16.5345 2.08774 15.7535 2.61876C14.9295 3.18154 14.2875 3.98034 13.7317 5.12859C13.6646 5.26476 13.6071 5.40545 13.5449 5.55522C13.497 5.67323 13.4443 5.8003 13.3868 5.92285C13.2239 6.27686 12.9172 6.47202 12.5148 6.47655H12.51C12.1171 6.47655 11.8056 6.28594 11.638 5.93647C11.6045 5.86385 11.5757 5.79577 11.547 5.72315C11.5374 5.69592 11.5278 5.67323 11.5182 5.64599C11.1205 4.66112 10.6175 3.86233 9.97547 3.20878C9.10349 2.31922 7.93925 1.82451 6.70794 1.82451Z"
+                  fill="#C86B8E"
+                />
+              </g>
+            </svg>
+          </button>
+        </li>
+      </ul>
+
+      <p style="margin-left: 30px;
+        color: #4A4A4A;
+font-family: Inter;
+font-size: 18px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+      ">
+      Додатково до букета:</p>
+      <ul style="margin-left: 30px; display: flex; gap: 10px; margin-top: 20px;">
+        <li style="text-align: center;">
+          <img src="./img/blok.png" alt="" />
+          <p style="margin-top: 10px;">price</p>
+        </li>
+                <li style="text-align: center;">
+          <img src="./img/blok.png" alt="" />
+          <p style="margin-top: 10px;">price</p>
+        </li>
+                <li style="text-align: center;">
+          <img src="./img/blok.png" alt="" />
+          <p style="margin-top: 10px;">price</p>
+        </li>
+                <li style="text-align: center;">
+          <img src="./img/blok.png" alt="" />
+          <p style="margin-top: 10px;">price</p>
+        </li>
+        
+        
+      </ul>
+
+            <ul style="margin-left: 30px; display: flex; gap: 10px; margin-top: 20px;">
+        <li style="text-align: center;">
+          <img src="./img/blok.png" alt="" />
+          <p style="margin-top: 10px;">price</p>
+        </li>
+                <li style="text-align: center;">
+          <img src="./img/blok.png" alt="" />
+          <p style="margin-top: 10px;">price</p>
+        </li>
+                <li style="text-align: center;">
+          <img src="./img/blok.png" alt="" />
+          <p style="margin-top: 10px;">price</p>
+        </li>
+                <li style="text-align: center;">
+          <img src="./img/blok.png" alt="" />
+          <p style="margin-top: 10px;">price</p>
+        </li>
+        
+        
+      </ul>
+
+      <p style="margin-top: 30px;
+      color: #000;
+font-family: Inter;
+font-size: 18px;
+font-style: normal;
+font-weight: 700;
+line-height: normal;
+margin-bottom: 30px;
+margin-left: 30px;
+      ">2000 грн</p>
+
+      <button style="padding: 15px 95px;
+      border-radius: 2px;
+background: #C86B8E;
+display: flex;
+align-items: center;
+gap: 10px;
+color: #FFF8FB;
+font-family: Inter;
+font-size: 16px;
+font-style: normal;
+font-weight: 700;
+line-height: normal;
+margin-left: auto;
+margin-right: auto;
+      ">
+        Додайте в кошик
+        <img src="./img/busketForButton.svg" alt="Додайте в кошик" />
+      </button>
+
+      <div>
+        <h2 style="
+            color: #4A4A4A;
+text-align: center;
+font-family: Inter;
+font-size: 26px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+margin-top: 35px;
+            ">ВАМ ТАКОЖ МОЖЕ СПОДОБАТИСЬ</h2>
+        <ul class="storeFrontList1">
+          <li class="storeFrontListItem1">
+            <a href="./tovar.html">
+              <div class="imgWrapper">
+                <img
+                  width="169px"
+                  class="storeFrontListImg1"
+                  src="./img/ExampleTovar.png"
+                  alt="Півонія Pink Charm"
+                />
+              </div>
+              <h2 class="storeFrontListName1">Півонія Pink Charm</h2>
+              <p class="storeFrontListPrice1">2000 грн</p>
+              <button class="storeFrontListButton1">
+                Додати в кошик
+                <img src="./img/busketForButton.svg" alt="Додати до кошика" />
+              </button>
+            </a>
+          </li>
+                    <li class="storeFrontListItem1">
+            <a href="./tovar.html">
+              <div class="imgWrapper">
+                <img
+                  width="169px"
+                  class="storeFrontListImg1"
+                  src="./img/ExampleTovar.png"
+                  alt="Півонія Pink Charm"
+                />
+              </div>
+              <h2 class="storeFrontListName1">Півонія Pink Charm</h2>
+              <p class="storeFrontListPrice1">2000 грн</p>
+              <button class="storeFrontListButton1">
+                Додати в кошик
+                <img src="./img/busketForButton.svg" alt="Додати до кошика" />
+              </button>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tovar fade-in-up">
+      <img class="tovarIMG" src="./img/tovar.png" alt="" />
+      <div class="tovarZmist">
+        <h4 class="tovarTex">Півонія Pink Charm</h4>
+        <p class="tovarP">Додатково до букета:</p>
+        <ul class="dodatok">
+          <li class="dodatokItem">
+            <img class="dodatokIMG" src="./img/blok.png" alt="" />
+            <p class="dodatokP">price</p>
+          </li>
+          <li class="dodatokItem">
+            <img class="dodatokIMG" src="./img/blok.png" alt="" />
+            <p class="dodatokP">price</p>
+          </li>
+          <li class="dodatokItem">
+            <img class="dodatokIMG" src="./img/blok.png" alt="" />
+            <p class="dodatokP">price</p>
+          </li>
+          <li class="dodatokItem">
+            <img class="dodatokIMG" src="./img/blok.png" alt="" />
+            <p class="dodatokP">price</p>
+          </li>
+          <li class="dodatokItem">
+            <img class="dodatokIMG" src="./img/blok.png" alt="" />
+            <p class="dodatokP">price</p>
+          </li>
+          <li class="dodatokItem">
+            <img class="dodatokIMG" src="./img/blok.png" alt="" />
+            <p class="dodatokP">price</p>
+          </li>
+          <li class="dodatokItem">
+            <img class="dodatokIMG" src="./img/blok.png" alt="" />
+            <p class="dodatokP">price</p>
+          </li>
+          <li class="dodatokItem">
+            <img class="dodatokIMG" src="./img/blok.png" alt="" />
+            <p class="dodatokP">price</p>
+          </li>
+          <li class="dodatokItem">
+            <img class="dodatokIMG" src="./img/blok.png" alt="" />
+            <p class="dodatokP">price</p>
+          </li>
+          <li class="dodatokItem">
+            <img class="dodatokIMG" src="./img/blok.png" alt="" />
+            <p class="dodatokP">price</p>
+          </li>
+        </ul>
+        <button class="addToLike">
+            <img src="./img/likePink.svg" alt="">
+        </button>
+        <p class="price">2000 грн</p>
+        <button class="addToCart">
+            Додати в кошик
+            <img src="./img/busketForButton.svg" alt="">
+        </button>
+      </div>
+    </section>
+        <section style="background: #F9F5F7;
+box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25) inset, 0 4px 4px 0 rgba(0, 0, 0, 0.25);" class="storeFront fade-in-up">
+      <h1 class="storeFrontMainText">ВАМ ТАКОЖ МОЖЕ СПОДОБАТИСЬ</h1>
+      <ul class="storeFrontList">
+        <li class="storeFrontListItem">
+          <a href="">
+            <div class="imgWrapper">
+              <img
+                class="storeFrontListImg"
+                src="./img/ExampleTovar.png"
+                alt=""
+              />
+            </div>
+            <h2 class="storeFrontListName">Півонія Pink Charm</h2>
+            <p class="storeFrontListPrice">2000 грн</p>
+            <button class="storeFrontListButton">
+              Додати в кошик
+              <img src="./img/busketForButton.svg" alt="" />
+            </button>
+          </a>
+        </li>
+        <li class="storeFrontListItem">
+          <a href="">
+            <div class="imgWrapper">
+              <img
+                class="storeFrontListImg"
+                src="./img/ExampleTovar.png"
+                alt=""
+              />
+            </div>
+            <h2 class="storeFrontListName">Півонія Pink Charm</h2>
+            <p class="storeFrontListPrice">2000 грн</p>
+            <button class="storeFrontListButton">
+              Додати в кошик
+              <img src="./img/busketForButton.svg" alt="" />
+            </button>
+          </a>
+        </li>
+        <li class="storeFrontListItem">
+          <a href="">
+            <div class="imgWrapper">
+              <img
+                class="storeFrontListImg"
+                src="./img/ExampleTovar.png"
+                alt=""
+              />
+            </div>
+            <h2 class="storeFrontListName">Півонія Pink Charm</h2>
+            <p class="storeFrontListPrice">2000 грн</p>
+            <button class="storeFrontListButton">
+              Додати в кошик
+              <img src="./img/busketForButton.svg" alt="" />
+            </button>
+          </a>
+        </li>
+        <li class="storeFrontListItem">
+          <a href="">
+            <div class="imgWrapper">
+              <img
+                class="storeFrontListImg"
+                src="./img/ExampleTovar.png"
+                alt=""
+              />
+            </div>
+            <h2 class="storeFrontListName">Півонія Pink Charm</h2>
+            <p class="storeFrontListPrice">2000 грн</p>
+            <button class="storeFrontListButton">
+              Додати в кошик
+              <img src="./img/busketForButton.svg" alt="" />
+            </button>
+          </a>
+        </li>
+        <li class="storeFrontListItem">
+          <a href="">
+            <div class="imgWrapper">
+              <img
+                class="storeFrontListImg"
+                src="./img/ExampleTovar.png"
+                alt=""
+              />
+            </div>
+            <h2 class="storeFrontListName">Півонія Pink Charm</h2>
+            <p class="storeFrontListPrice">2000 грн</p>
+            <button class="storeFrontListButton">
+              Додати в кошик
+              <img src="./img/busketForButton.svg" alt="" />
+            </button>
+          </a>
+        </li>
+      </ul>
+    </section>
+        <section class="instFeed fade-in-up" style="animation-delay: 0.6s">
+      <h2 class="instFeedTex">INSTAGRAM FEED</h2>
+      <div class="posts">
+        <a href="#" class="post"><img src="./img/inst1.png" alt="" /></a>
+        <a href="#" class="post"><img src="./img/inst2.png" alt="" /></a>
+        <a href="#" class="post"><img src="./img/inst3.png" alt="" /></a>
+        <a href="#" class="post"><img src="./img/inst4.png" alt="" /></a>
+        <a href="#" class="post"><img src="./img/inst5.png" alt="" /></a>
+        <a href="#" class="post"><img src="./img/inst6.png" alt="" /></a>
+      </div>
+    </section>
+        <footer class="footer">
+      <a href="" class="footerLogoA">
+        <img class="footerLogo" src="./img/logoFooter.svg" alt="" />
+      </a>
+      <ul class="footerNav">
+        <li class="footerNavItem">
+          <div>
+            <ul class="footerMenu">
+              <li>
+                <p class="footerMenuBigText" style="margin-bottom: 5px">МЕНЮ</p>
+              </li>
+              <li>
+                <a
+                  class="footerMenuSmallText active"
+                  style="color: #c86b8e"
+                  href=""
+                  >Головна</a
+                >
+              </li>
+              <li><a class="footerMenuSmallText" href="">Каталог</a></li>
+              <li><a class="footerMenuSmallText" href="">Послуги</a></li>
+              <li><a class="footerMenuSmallText" href="">Про нас</a></li>
+              <li><a class="footerMenuSmallText" href="">Контакти</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="footerNavItem">
+          <ul class="footerMenu">
+            <li>
+              <p class="footerMenuBigText" style="margin-bottom: 5px">
+                ДОДАТКОВО
+              </p>
+            </li>
+            <li><a class="footerMenuSmallText" href="">Умови повернення</a></li>
+            <li>
+              <a class="footerMenuSmallText" href="">Оплата та доставка</a>
+            </li>
+            <li>
+              <img
+                class="paySystemsImg"
+                style="margin-top: 10px"
+                src="./img/paySystems.svg"
+                alt=""
+              />
+            </li>
+          </ul>
+        </li>
+        <li class="footerNavItem">
+          <ul class="footerMenu">
+            <li>
+              <p class="footerMenuBigText" style="margin-bottom: 5px">
+                КОНТАКТИ
+              </p>
+            </li>
+            <li>
+              <a class="footerMenuSmallText" href="">+38 (066) 732 3331</a>
+            </li>
+            <li>
+              <a class="footerMenuSmallText" href="">+38 (098) 732 3331</a>
+            </li>
+            <li>
+              <a class="footerMenuSmallText" href=""
+                >м.Ужгород пл.Дружби народів(автозупинка)</a
+              >
+            </li>
+            <li>
+              <a class="footerMenuSmallText" href=""
+                >м.Ужгород пл. Корятовича, 33</a
+              >
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </footer>
+
+
+    <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // --- Логіка Мобільного меню ---
+    const burgerBtn = document.getElementById('burgerMenuBtn');
+    const closeBtn = document.getElementById('closeMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    // Відбираємо тільки ті посилання, які НЕ є модалкою
+    const menuLinks = mobileMenu.querySelectorAll('.mobile-menu-nav a:not(.open-contacts-modal)');
+
+    burgerBtn.addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+      document.body.style.overflow = 'hidden'; 
+    });
+
+    closeBtn.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = ''; 
+    });
+
+    mobileMenu.addEventListener('click', (e) => {
+      if (e.target === mobileMenu) {
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+
+    menuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // --- Логіка Модального вікна "Контакти" ---
+    const contactModal = document.getElementById('contactsModal');
+    const closeContactModal = document.getElementById('closeContactsModal');
+    const openContactBtns = document.querySelectorAll('.open-contacts-modal');
+
+    // Відкриваємо модалку при кліку на будь-яке посилання "Контакти"
+    openContactBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault(); // Забороняємо стандартний перехід по посиланню
+        
+        // Якщо мобільне меню відкрите - закриваємо його перед показом контактів
+        if (mobileMenu.classList.contains('open')) {
+          mobileMenu.classList.remove('open');
+        }
+
+        contactModal.classList.add('show');
+        document.body.style.overflow = 'hidden'; // Ховаємо скрол
+      });
+    });
+
+    // Закриваємо модалку на "хрестик"
+    closeContactModal.addEventListener('click', () => {
+      contactModal.classList.remove('show');
+      document.body.style.overflow = ''; 
+    });
+
+    // Закриваємо модалку при кліку на затемнений фон
+    contactModal.addEventListener('click', (e) => {
+      if (e.target === contactModal) {
+        contactModal.classList.remove('show');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+</script>
+
+    <div id="contactsModal" class="modal">
+  <div class="modal-content">
+    <span class="close" id="closeContactsModal">&times;</span>
+    
+    <div class="modal-phones">
+      <h3>Наші контакти</h3>
+      <p><a href="tel:+380667323331" style="color: inherit;">+38 (066) 732 3331</a></p>
+      <p><a href="tel:+380987323331" style="color: inherit;">+38 (098) 732 3331</a></p>
+      
+      <p style="background: none; border: none; font-size: 16px; color: #4a4a4a; margin-top: 15px;">
+        м.Ужгород, пл. Дружби народів (автозупинка)<br>
+        м.Ужгород, пл. Корятовича, 33
+      </p>
+    </div>
+    
+  </div>
+</div>
+
+
+  </body>
+</html>

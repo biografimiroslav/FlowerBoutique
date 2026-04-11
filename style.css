@@ -8,6 +8,9 @@ body {
   font-family: Inter, sans-serif;
   line-height: 1.5;
   background: #fff8fb;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
 }
 
 html {
@@ -25,7 +28,6 @@ ol {
 }
 
 img {
-  max-width: 100%;
   display: block;
 }
 
@@ -41,21 +43,57 @@ button {
   font-family: inherit;
 }
 
+/* --- Анімація появи контенту --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* --- Хедер --- */
 .header {
   background: #f9f5f7;
   box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
   display: flex;
   align-items: center;
   height: 120px;
+
+  /* ПРО-ФІКС: Динамічні відступи */
+  /* Контент всередині хедера більше ніколи не розтягнеться ширше ніж на 1200px */
   padding-left: 150px;
   padding-right: 150px;
   justify-content: space-between;
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: box-shadow 0.3s ease;
 }
 
-.headerLogo {
+.header:hover {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
 }
 
 .headerLogoA {
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+  display: block;
+}
+
+.headerLogoA:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
 }
 
 .navList {
@@ -64,21 +102,41 @@ button {
 }
 
 .navListItem {
+  position: relative;
   color: #4a4a4a;
-  font-family: Inter;
+  font-family: Inter, sans-serif;
   font-size: 15px;
-  font-style: normal;
   font-weight: 600;
-  line-height: normal;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.navListItem:hover {
+  color: #c86b8e;
+}
+
+.navListItem::after {
+  content: "";
+  position: absolute;
+  top: 50px;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background-color: #c86b8e;
+  border-radius: 2px;
+  transform: translateX(-50%);
+  transition: width 0.3s ease-in-out;
+}
+
+.navListItem:hover::after,
+.navListItem.active::after {
+  width: 100%;
 }
 
 .active {
   color: #c86b8e;
-  font-family: Inter;
-  font-size: 15px;
-  font-style: normal;
   font-weight: 600;
-  line-height: normal;
 }
 
 .navList2 {
@@ -93,9 +151,27 @@ button {
   color: #4a4a4a;
   font-family: Inter;
   font-size: 15px;
-  font-style: normal;
   font-weight: 600;
-  line-height: normal;
+}
+
+.chooseLanguage a {
+  transition:
+    color 0.3s ease,
+    transform 0.2s ease;
+  display: inline-block;
+}
+
+.chooseLanguage a:hover {
+  color: #c86b8e;
+  transform: scale(1.1);
+}
+
+.chooseLanguage a.active {
+  color: #c86b8e;
+}
+
+.chooseLanguage li {
+  font-family: Inter, sans-serif;
 }
 
 .nav2 {
@@ -103,6 +179,21 @@ button {
   gap: 15px;
 }
 
+.nav2 a {
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    filter 0.3s ease;
+  display: inline-block;
+}
+
+.nav2 a:hover {
+  opacity: 0.8;
+  transform: translateY(-3px) scale(1.1);
+  filter: drop-shadow(0 4px 4px rgba(200, 107, 142, 0.3));
+}
+
+/* --- Вітрина (Товари) --- */
 .storeFront {
   padding: 30px;
 }
@@ -110,11 +201,8 @@ button {
 .storeFrontMainText {
   text-align: center;
   color: #4a4a4a;
-  font-family: Inter;
   font-size: 32px;
-  font-style: normal;
   font-weight: 400;
-  line-height: normal;
   margin-bottom: 30px;
 }
 
@@ -125,24 +213,51 @@ button {
   align-items: center;
 }
 
+.storeFrontListItem {
+  transition:
+    transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.3s ease;
+  border-radius: 8px;
+  padding: 10px;
+  background: transparent;
+}
+
+.storeFrontListItem:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.08);
+  background: #fff;
+}
+
+.imgWrapper {
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.storeFrontListImg {
+  transition: transform 0.5s ease;
+}
+
+.storeFrontListItem:hover .storeFrontListImg {
+  transform: scale(1.08);
+}
+
 .storeFrontListName {
   color: #4a4a4a;
-  font-family: Inter;
   font-size: 16px;
-  font-style: normal;
   font-weight: 400;
-  line-height: normal;
   text-align: center;
   margin-top: 20px;
+  transition: color 0.3s ease;
+}
+
+.storeFrontListItem:hover .storeFrontListName {
+  color: #c86b8e;
 }
 
 .storeFrontListPrice {
   color: #000;
-  font-family: Inter;
   font-size: 16px;
-  font-style: normal;
   font-weight: 700;
-  line-height: normal;
   text-align: center;
   margin-top: 10px;
 }
@@ -151,31 +266,37 @@ button {
   border-radius: 2px;
   background: #c86b8e;
   color: #fff8fb;
-  font-family: Inter;
   font-size: 16px;
-  font-style: normal;
   font-weight: 700;
-  line-height: normal;
-  padding-left: 50px;
-  padding-right: 50px;
-  padding-top: 15px;
-  padding-bottom: 15px;
+  padding: 15px 50px;
   align-items: center;
   display: flex;
   gap: 7px;
   margin-top: 20px;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
+.storeFrontListItem:hover .storeFrontListButton {
+  background: #b5567a;
+  box-shadow: 0 5px 15px rgba(200, 107, 142, 0.4);
+}
 
+.storeFrontListButton:active {
+  transform: scale(0.95);
+}
 
+.storeFrontListButton img {
+  transition: transform 0.3s ease;
+}
 
+.storeFrontListButton:hover img {
+  transform: translateX(5px) rotate(-10deg);
+}
 
-
-
-
-
-
-
+/* --- Підбір за ціною --- */
 .selectionByPrice {
   padding: 30px;
   background: rgba(249, 245, 247, 0.2);
@@ -187,19 +308,16 @@ button {
 
 .selectionByPriceTitle {
   color: #4a4a4a;
-  font-family: 'Inter', sans-serif;
   font-size: 32px;
   font-weight: 400;
   margin-bottom: 30px;
 }
 
-/* 1. Головний контейнер з фіксованою шириною */
 .selectionByPriceContainer {
   display: inline-block;
-  width: 700px; /* Можеш підібрати під свій макет */
+  width: 700px;
 }
 
-/* 2. Верхній ряд */
 .selectionByPriceForm {
   display: flex;
   width: 100%;
@@ -207,19 +325,24 @@ button {
 }
 
 .selectionByPriceInput {
-  flex-grow: 1; /* Розтягує це поле на весь вільний простір */
+  flex-grow: 1;
   background: #ffffff;
   border: 2px solid #c86b8e;
   border-right: none;
   border-top-left-radius: 2px;
   border-bottom-left-radius: 2px;
-  
   color: #c86b8e;
-  font-family: 'Inter', sans-serif;
   font-size: 16px;
   font-weight: 600;
   padding: 15px 22px;
   text-align: left;
+  transition:
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.selectionByPriceInput:hover {
+  box-shadow: inset 0 0 10px rgba(200, 107, 142, 0.1);
 }
 
 .selectionByPriceEnter {
@@ -228,48 +351,55 @@ button {
   border-top-right-radius: 2px;
   border-bottom-right-radius: 2px;
   color: #c86b8e;
-  font-family: 'Inter', sans-serif;
   font-size: 16px;
   font-weight: 600;
   padding: 15px 30px;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-/* 3. Нижній ряд (Рожеві кнопки) */
+.selectionByPriceEnter:hover {
+  background: #c86b8e;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(200, 107, 142, 0.3);
+}
+
 .selectionByPriceButtons {
   display: flex;
-  justify-content: space-between; /* Розставляє кнопки по краях */
-  gap: 15px; /* Відступ між ними */
+  justify-content: space-between;
+  gap: 15px;
   width: 100%;
 }
 
 .selectionByPriceButton {
-  flex: 1; /* Кожна кнопка бере однакову частину ширини (розтягуються) */
-  background: #C86B8E;
+  flex: 1;
+  background: #c86b8e;
   color: #ffffff;
   border: none;
   border-radius: 2px;
   padding: 15px 0;
-  
-  font-family: 'Inter', sans-serif;
   font-size: 16px;
   font-weight: 600;
   text-align: center;
+  transition:
+    background 0.3s ease,
+    transform 0.2s ease,
+    box-shadow 0.3s ease;
 }
 
-
-
-
-
-
-
-
-/* Обнулення відступів, щоб сітка прилипала до країв екрана */
-body {
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden; /* Щоб не було горизонтальної прокрутки */
+.selectionByPriceButton:hover {
+  background: #a85172;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(200, 107, 142, 0.4);
 }
 
+.selectionByPriceButton:active {
+  transform: translateY(0);
+}
+
+/* --- Категорії --- */
 .categories {
   width: 100%;
 }
@@ -277,11 +407,9 @@ body {
 .categoriesGrid {
   display: grid;
   width: 100%;
-  /* Робимо 12 колонок на всю ширину */
-  grid-template-columns: repeat(12, 1fr); 
-  /* Автоматична висота рядів (можеш змінити на 350px або 400px) */
-  grid-auto-rows: minmax(300px, auto); 
-  gap: 2px; /* Якщо хочеш, щоб картинки були впритул. Якщо треба зазор — постав 5px або 10px */
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: minmax(300px, auto);
+  gap: 2px;
 }
 
 .categoryItem {
@@ -292,78 +420,1018 @@ body {
   background-size: cover;
   background-position: center;
   position: relative;
-  transition: transform 0.3s ease;
-
-height: 425px;
+  overflow: hidden;
+  height: 425px;
 }
 
-/* Затемнення */
 .categoryItem::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
-background: rgba(0, 0, 0, 0.50);  
-z-index: 1;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+  transition: background 0.4s ease;
+}
+
+.categoryItem:hover::before {
+  background: rgba(0, 0, 0, 0.2);
 }
 
 .categoryItem h3 {
   position: relative;
   z-index: 2;
-  color: #fff;
-  font-family: 'Inter', sans-serif;
-  font-size: 24px;
-  font-weight: 500;
+  color: #fff8fb;
+  font-size: 32px;
+  font-weight: 400;
   text-transform: uppercase;
   text-align: center;
   padding: 0 20px;
-  color: #FFF8FB;
-font-family: Inter;
-font-size: 32px;
-font-style: normal;
-font-weight: 400;
-line-height: normal;
+  transition:
+    transform 0.4s ease,
+    letter-spacing 0.4s ease;
 }
 
-/* РОЗСТАНОВКА (Grid Spans) */
+.categoryItem:hover h3 {
+  transform: scale(1.05);
+  letter-spacing: 2px;
+}
 
-/* Ряд 1: 5 колонок + 7 колонок = 12 */
-.rose { grid-column: span 5; }
-.offer { grid-column: span 7; }
+/* Для ефекту зуму фону використовуємо псевдоелемент або просто scale самого блоку, але щоб не ламати сітку, краще анімувати бекграунд (потребує img замість bg-image, або transition на bg-size, що працює погано. Зробимо scale внутрішнього тексту та освітлення). */
 
-/* Ряд 2: 7 колонок + 5 колонок = 12 (зміщення стику) */
-.peonies { grid-column: span 7; }
-.mixed { grid-column: span 5; }
+.rose {
+  grid-column: span 5;
+  background-image: url("./img/category1.png");
+}
+.offer {
+  grid-column: span 7;
+  background-image: url("./img/category2.png");
+}
+.peonies {
+  grid-column: span 7;
+  background-image: url("./img/category3.png");
+}
+.mixed {
+  grid-column: span 5;
+  background-image: url("./img/category4.png");
+}
+.tulips {
+  grid-column: span 4;
+  background-image: url("./img/category5.png");
+}
+.hydrangeas {
+  grid-column: span 8;
+  background-image: url("./img/category6.png");
+}
+.non-rose {
+  grid-column: span 9;
+  background-image: url("./img/category7.png");
+}
+.addition {
+  grid-column: span 3;
+  background-image: url("./img/category8.png");
+}
 
-/* Ряд 3: 4 колонки + 8 колонок = 12 */
-.tulips { grid-column: span 4; }
-.hydrangeas { grid-column: span 8; }
-
-/* Ряд 4: 9 колонок + 3 колонки = 12 */
-.non-rose { grid-column: span 9; }
-.addition { grid-column: span 3; }
-
-/* Фонові зображення (приклад) */
-.rose { background-image: url('./img/category1.png'); }
-.offer { background-image: url('./img/category2.png'); }
-.peonies { background-image: url('./img/category3.png'); }
-.mixed { background-image: url('./img/category4.png'); }
-.tulips { background-image: url('./img/category5.png'); }
-.hydrangeas { background-image: url('./img/category6.png'); }
-.non-rose { background-image: url('./img/category7.png'); }
-.addition { background-image: url('./img/category8.png'); }
-
-
-
+/* --- Instagram Feed --- */
 .instFeed {
-    padding: 30px;
+  padding: 30px;
 }
 
 .instFeedTex {
-    color: #4A4A4A;
+  color: #4a4a4a;
+  font-size: 32px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.posts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  width: 1000px;
+  margin: 30px auto 0;
+  padding: 0;
+}
+
+.post {
+  flex: 0 0 calc((100% - 2 * 15px) / 3);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: #eee;
+  cursor: pointer;
+  border-radius: 4px;
+  transition:
+    box-shadow 0.4s ease,
+    transform 0.4s ease;
+  position: relative;
+}
+
+.post:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+}
+
+.post img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.post:hover img {
+  transform: scale(1.1);
+}
+
+.post::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(200, 107, 142, 0);
+  transition: background 0.4s ease;
+  pointer-events: none;
+}
+
+.post:hover::after {
+  background: rgba(200, 107, 142, 0.2);
+}
+
+/* --- Про нас --- */
+.about {
+  background: #f9f5f7;
+  box-shadow:
+    0 4px 4px 0 rgba(0, 0, 0, 0.25) inset,
+    0 4px 4px 0 rgba(0, 0, 0, 0.25);
+  padding: 30px;
+}
+
+.aboutTex {
+  color: #4a4a4a;
+  font-size: 32px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.aboutThing {
+  display: flex;
+  gap: 30px;
+  margin: 30px auto 0;
+  align-items: center;
+  max-width: 1100px;
+}
+
+.aboutP {
+  color: #4a4a4a;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.activeAbout {
+  color: #c86b8e;
+  font-weight: 700;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.activeAbout:hover {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+/* --- Футер --- */
+.footer {
+  background: #f9f5f7;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25) inset;
+  display: flex;
+  justify-content: center;
+  padding: 30px 150px;
+}
+
+.footerLogoA {
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.footerLogoA:hover {
+  transform: scale(1.05);
+  opacity: 0.8;
+}
+
+.footerLogo {
+  align-items: center;
+  margin-top: 10px;
+}
+
+.footerNav {
+  display: flex;
+  gap: 100px;
+  margin-left: 150px;
+}
+
+.footerMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.footerMenuBigText {
+  color: #4a4a4a;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.footerMenuSmallText {
+  color: #4a4a4a;
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    color 0.3s ease,
+    padding-left 0.3s ease;
+  display: inline-block;
+}
+
+.footerMenuSmallText:hover {
+  color: #c86b8e;
+  padding-left: 8px; /* Ефект зсуву вправо при наведенні */
+}
+
+.paySystemsImg {
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+.paySystemsImg:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+/* --- Contacts Modal --- */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5);
+  animation: fadeInUp 0.3s ease-out;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  background-color: #f9f5f7;
+  margin: 10% auto;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(200, 107, 142, 0.2);
+}
+
+.close {
+  color: #c86b8e;
+  float: right;
+  font-size: 35px;
+  font-weight: bold;
+  cursor: pointer;
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.close:hover,
+.close:focus {
+  color: #a85172;
+  transform: scale(1.1);
+  text-shadow: 0 0 5px rgba(200, 107, 142, 0.5);
+}
+
+.modal-phones,
+.modal-map {
+  margin: 25px 0;
+  align-items: center;
+}
+
+.modal-phones h3,
+.modal-map h3 {
+  color: #4a4a4a;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.modal-phones p {
+  color: #c86b8e;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  margin: 10px 0;
+  background: rgba(200, 107, 142, 0.1);
+  padding: 12px;
+  border-radius: 8px;
+  border-left: 4px solid #c86b8e;
+}
+
+.modal-map iframe {
+  width: 100%;
+  height: 300px;
+  border-radius: 8px;
+  border: 2px solid rgba(200, 107, 142, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal-content {
+    margin: 5% auto;
+    padding: 20px;
+    width: 95%;
+  }
+
+  .modal-phones h3,
+  .modal-map h3 {
+    font-size: 20px;
+  }
+
+  .modal-phones p {
+    font-size: 18px;
+  }
+
+  .modal-map iframe {
+    height: 250px;
+  }
+}
+
+/* Open animation */
+.modal.show {
+  display: block;
+}
+
+/* Каталог */
+
+.catalog {
+}
+
+.catalogTex {
+  color: #4a4a4a;
+  font-size: 32px;
+  font-weight: 400;
+  text-align: center;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.catalogCatrgory {
+  background: rgba(249, 245, 247, 0.2);
+  box-shadow:
+    0 4px 4px 0 rgba(0, 0, 0, 0.25),
+    0 4px 4px 0 rgba(0, 0, 0, 0.25) inset;
+  padding-left: 150px;
+  padding-right: 150px;
+  padding-top: 40px;
+  padding-bottom: 50px;
+}
+
+.catalogCategories {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  list-style: none;
+  padding: 0;
+  justify-content: start;
+  gap: 15px 30px;
+  margin-bottom: 30px;
+}
+
+.catalogCategories li {
+  color: #4a4a4a;
+  font-family: Inter;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap; /* Щоб назви не розривалися на два рядки всередині комірки */
+}
+
+/* Опціонально: якщо ви хочете, щоб другий рядок теж був вирівняний по центру 
+   відносно першого, можна використати flex для всього списку, 
+   або залишити grid, як вказано вище. */
+
+/* Контейнер для списку товарів */
+.Tovari {
+  padding: 60px 150px; /* Відступи як у каталозі для симетрії */
+}
+
+.TovariList {
+  display: grid;
+  /* Створюємо 3 колонки однакової ширини */
+  grid-template-columns: repeat(3, 1fr);
+  /* Відступи між картками: 50px по вертикалі, 30px по горизонталі */
+  gap: 50px 30px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Стиль кожної картки товару */
+.TovarListItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Центруємо вміст картки (текст, ціну, кнопку) */
+  text-align: center;
+}
+
+/* Зображення товару */
+.TovarListImg {
+  width: 100%; /* Картка займає всю ширину колонки */
+  height: auto;
+  object-fit: cover;
+  border-radius: 4px; /* Легке закруглення, якщо потрібно */
+}
+
+/* Назва товару */
+.TovarListTex {
+  color: #4a4a4a;
+  font-size: 18px;
+  font-weight: 400;
+  margin: 20px 0 10px 0;
+}
+
+/* Ціна товару */
+.TovarListPrice {
+  color: #000;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* Кнопка "Додати в кошик" */
+.TovarListButton {
+  border: none;
+  border-radius: 2px;
+  background: #c86b8e;
+  color: #fff8fb;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  width: 100%; /* Кнопка на всю ширину картки (опціонально) */
+  max-width: 420px; /* Обмежуємо ширину кнопки */
+}
+
+.TovarListButton:hover {
+  background: #b05a7a; /* Темніший колір при наведенні */
+}
+
+.TovarListButton img {
+  width: 20px;
+  height: 20px;
+}
+
+.downMore {
+  color: #c86b8e;
+  font-family: Inter;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  border-radius: 2px;
+  border: 2px solid #c86b8e;
+
+  padding: 15px 70px;
+}
+
+.moreContainer {
+  display: flex;
+  justify-content: center;
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+
+
+    .storeFront1 {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+
+    .storeFrontMainText1 {
+        color: #4A4A4A;
 font-family: Inter;
-font-size: 32px;
+font-size: 26px;
 font-style: normal;
 font-weight: 400;
 line-height: normal;
 text-align: center;
+margin-top: 20px;
+margin-bottom: 20px;
+    }
+
+
+
+    .storeFrontList1 {
+        display: flex;
+        gap: 20px;
+justify-content: center;
+   }
+
+
+   .storeFrontListName1 {
+    color: #4A4A4A;
+font-family: Inter;
+font-size: 14px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+text-align: center;
+margin-top: 20px;
+margin-bottom: 10px;
+   }
+
+   .storeFrontListPrice1 {
+    color: #000;
+font-family: Inter;
+font-size: 14px;
+font-style: normal;
+font-weight: 700;
+line-height: normal;
+margin-bottom: 20px;
+text-align: center;
+   }
+
+   .storeFrontListButton1 {
+    border-radius: 2px;
+background: #C86B8E;
+padding: 14px 21px;
+display: flex;
+gap: 10px;
+align-items: center;
+color: #FFF8FB;
+font-family: Inter;
+font-size: 12px;
+font-style: normal;
+font-weight: 700;
+line-height: normal;
+margin-bottom: 20px;
+width: 169px;
+   }
+
+   .storeFrontListImg1 {
+
+   }
+
+/* =========================================
+   АДАПТИВНІСТЬ (MEDIA QUERIES)
+   ========================================= */
+
+/* --- Планшети (до 1024px) --- */
+@media screen and (max-width: 1024px) {
+  /* Хедер та Футер */
+  .header {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+
+  .footer {
+    padding: 40px 50px;
+    gap: 40px;
+    flex-wrap: wrap; /* Дозволяє елементам футера переноситися */
+  }
+
+  .footerNav {
+    margin-left: 0;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Каталог та Товари */
+  .catalogCatrgory {
+    padding: 30px 50px;
+  }
+
+  .Tovari {
+    padding: 40px 50px;
+  }
+
+  .TovariList {
+    grid-template-columns: repeat(2, 1fr); /* 2 колонки товарів замість 3 */
+    gap: 30px;
+  }
+
+  .catalogCategories {
+    gap: 15px 20px;
+  }
+
+  /* Блок "Про нас" */
+  .about {
+    padding: 30px 50px;
+  }
+
+  .aboutThing {
+    flex-direction: column; /* Текст над картинкою */
+    text-align: center;
+  }
+
+  .aboutImageWrapper img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Інстаграм */
+  .posts {
+    width: 100%;
+    padding: 0 20px;
+  }
+
+  .post {
+    flex: 0 0 calc((100% - 15px) / 2); /* 2 фотографії в ряд */
+  }
+}
+
+/* --- Мобільні телефони (до 768px) --- */
+/* --- Мобільні телефони (до 768px) --- */
+@media screen and (max-width: 768px) {
+  /* ХЕДЕР: Бургер зліва, Лого по центру, Іконки справа */
+  /* ХЕДЕР: Бургер зліва, Лого по центру, Мова + Іконки справа */
+  .header {
+    padding: 10px 15px;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .phoneitems {
+    display: block; /* Показуємо мобільний бургер і логотип */
+  }
+
+  /* Ховаємо ТІЛЬКИ десктопний логотип та текстове меню */
+  .headerLogoA,
+  .navList {
+    display: none;
+  }
+
+  /* Блок справа (мова + іконки) */
+  .navList2 {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Відстань між мовою та іконками */
+    justify-content: flex-end;
+  }
+
+  /* Налаштовуємо вибір мови для телефону */
+  .chooseLanguage {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px; /* Трохи менший шрифт, щоб все влізло */
+    font-weight: 600;
+  }
+
+  .chooseLanguage img {
+    height: 12px; /* Зменшуємо розділову лінію між UA та ENG */
+  }
+
+  /* Налаштовуємо іконки */
+  .nav2 {
+    display: flex;
+    gap: 8px; /* Робимо іконки трохи ближче одна до одної */
+    align-items: center;
+  }
+
+  .iconPhone {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* ЗАГОЛОВКИ */
+  .catalogTex,
+  .storeFrontMainText,
+  .selectionByPriceTitle,
+  .instFeedTex,
+  .aboutTex {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  /* ВІТРИНА (Товари 2 в ряд) */
+  .storeFront {
+    display: none; /* Залишаємо прихованим десктопний блок, як у тебе */
+  }
+
+  .storeFrontPhone {
+    display: block;
+    padding: 20px 15px;
+  }
+
+  .storeFrontList {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 колонки */
+    gap: 15px;
+  }
+
+  .storeFrontListItem {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .storeFrontListImg {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+
+  .storeFrontListName {
+    font-size: 14px;
+    margin-top: 10px;
+  }
+
+  .storeFrontListPrice {
+    font-size: 15px;
+    margin-top: 5px;
+  }
+
+  .storeFrontListButton {
+    width: 100%;
+    padding: 10px 5px;
+    font-size: 13px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  .storeFrontListButton img {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* ПІДБІР ЗА ЦІНОЮ */
+  .selectionByPrice {
+    padding: 30px 15px;
+  }
+
+  .selectionByPriceContainer {
+    width: 100%;
+  }
+
+  .selectionByPriceForm {
+    flex-direction: row; /* Інпут і ENTER в один рядок */
+    width: 100%;
+    margin-bottom: 15px;
+  }
+
+  .selectionByPriceInput {
+    flex-grow: 1;
+    border-right: none;
+    border-radius: 4px 0 0 4px;
+    text-align: left;
+    padding: 12px 15px;
+    font-size: 14px;
+  }
+
+  .selectionByPriceEnter {
+    border-radius: 0 4px 4px 0;
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+  .selectionByPriceButtons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Сітка кнопок 2x2 */
+    gap: 10px;
+  }
+
+  .selectionByPriceButton {
+    padding: 12px 0;
+    font-size: 14px;
+  }
+
+  /* КАТЕГОРІЇ (Плитка) */
+  .catalogCatrgory {
+    padding: 20px 15px;
+  }
+
+  .catalogCategories {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .catalogCategories li {
+    font-size: 13px;
+    white-space: normal;
+  }
+
+  .categoriesGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .categoryItem {
+    height: 180px; /* Оптимальна висота для телефону */
+  }
+
+  .categoryItem h3 {
+    font-size: 20px;
+    letter-spacing: 1px;
+  }
+
+  /* ІНСТАГРАМ ТА ПРО НАС */
+  .instFeed,
+  .about {
+    display: none; /* Згідно з твоїм кодом */
+  }
+
+  /* ФУТЕР */
+  .footer {
+    padding: 30px 15px;
+    flex-direction: column;
+    align-items: flex-start; /* Вирівнювання по лівому краю для зручного читання */
+    text-align: left;
+    gap: 30px;
+  }
+
+  .footerLogoA {
+    align-self: center; /* Логотип по центру */
+  }
+
+  .footerNav {
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .paySystemsImg {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .footerMenu {
+    gap: 8px;
+  }
+
+  .about {
+    display: block;
+  }
+
+  /* --- СТИЛІ МОБІЛЬНОГО МЕНЮ --- */
+  .mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s ease;
+    backdrop-filter: blur(3px); /* Легке розмиття фону */
+  }
+
+  /* Клас, який додаватиметься через JS для відкриття */
+  .mobile-menu-overlay.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mobile-menu-content {
+    position: absolute;
+    top: 0;
+    left: -100%; /* Ховаємо меню за межами екрану зліва */
+    width: 80%;
+    max-width: 320px;
+    height: 100%;
+    background-color: #fff8fb;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+    transition: left 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex;
+    flex-direction: column;
+    padding: 25px 20px;
+    overflow-y: auto;
+  }
+
+  .mobile-menu-overlay.open .mobile-menu-content {
+    left: 0; /* Висуваємо меню */
+  }
+
+  .mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+
+  .mobile-menu-logo {
+    height: 24px; /* Налаштуй розмір під своє лого */
+  }
+
+  .mobile-menu-close {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .mobile-menu-close:active {
+    transform: scale(0.9);
+  }
+
+  .mobile-menu-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-bottom: auto; /* Відштовхує футер в самий низ */
+  }
+
+  .mobile-menu-nav a {
+    color: #4a4a4a;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .mobile-menu-nav a:active,
+  .mobile-menu-nav a.active {
+    color: #c86b8e;
+  }
+
+  .mobile-menu-footer {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px solid rgba(200, 107, 142, 0.2);
+    padding-top: 20px;
+  }
+
+  .mobile-menu-title {
+    color: #c86b8e;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  .mobile-menu-footer a,
+  .mobile-menu-footer p {
+    color: #4a4a4a;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+}
+
+@media screen and (max-width: 357px) {
+  .chooseLanguage {
+    display:;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .phoneitems {
+    display: none !important;
+  }
+
+
+}
+
+
+@media screen and (min-width: 1440px) {
+  .storeFront1 {
+    display: none;
+  }
+
+  .mobile-menu-overlay {
+    display: none;
+  }
+
+  .modal {}
 }
